@@ -59,6 +59,16 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="screenshots/en-dark/22-pratique-tablature.webp"><img alt="Guitar Pro tab: full-page vector rendering" src="screenshots/en-dark/22-pratique-tablature.webp" width="400"></a><br>
+      <sub>Guitar Pro tab: full-page vector rendering</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="screenshots/en-dark/23-pratique-tablature-deux-pages.webp"><img alt="Guitar Pro tab: two pages side by side" src="screenshots/en-dark/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
+      <sub>Guitar Pro tab: two pages side by side</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="screenshots/en-dark/12-audiotheque.webp"><img alt="The music library: your music, tags read from the files" src="screenshots/en-dark/12-audiotheque.webp" width="400"></a><br>
       <sub>The music library: your music, tags read from the files</sub>
     </td>
@@ -276,6 +286,16 @@ Disponible en français et en anglais, avec un thème clair et un thème sombre,
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/09-pratique-lecteur-audio.webp"><img alt="Le lecteur audio : ralentissement sans changer la hauteur, boucle A–B, forme d&#x27;onde" src="screenshots/fr-clair/09-pratique-lecteur-audio.webp" width="400"></a><br>
       <sub>Le lecteur audio : ralentissement sans changer la hauteur, boucle A–B, forme d'onde</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/22-pratique-tablature.webp"><img alt="Tablature Guitar Pro : rendu vectoriel pleine page" src="screenshots/fr-clair/22-pratique-tablature.webp" width="400"></a><br>
+      <sub>Tablature Guitar Pro : rendu vectoriel pleine page</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp"><img alt="Tablature Guitar Pro : affichage sur deux pages côte à côte" src="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
+      <sub>Tablature Guitar Pro : affichage sur deux pages côte à côte</sub>
     </td>
   </tr>
   <tr>

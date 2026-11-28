@@ -6,16 +6,18 @@
 
 **Pupitre** — Your scores and tabs within reach, to practise every day
 
-**Version 0.2.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.2.0)
+[Support Pupitre on Patreon](https://www.patreon.com/c/jerome_jouvie)
+
+**Version 0.3.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.3.0)
 
 ### About
 
-Pupitre is the must-have desktop app for musicians buried under scores and tabs in PDF or image form. It turns your folders into a truly smart music library and into the ideal digital music stand for rehearsing.
+Pupitre is the must-have desktop app for musicians buried under scores and tabs in PDF, image or Guitar Pro form. It turns your folders into a truly smart music library and into the ideal digital music stand for rehearsing.
 
-- **Your folder, organised at last**: Pupitre indexes your existing library and automatically detects artists, albums and titles from your file names. Each score can be split into songs (with pages and capo), enriched with riffs and styles, and added to your favourites.
+- **Your folder, organised at last**: Pupitre indexes your existing library and automatically detects artists, albums and titles from your file names. Each score can be split into songs (with pages or bars and capo), enriched with riffs and genres, and added to your favourites.
 - **Found in a second**: A lightning-fast universal search box (forgiving of typos and accents) indexes titles, artists and riffs. A single click on a result instantly opens the score at the exact page.
-- **Practice without distraction**: Enjoy a full-screen viewer that remembers where you left off. Turn pages with the keyboard, a pedal or a click, and mark your songs and riffs mid-play in just two keystrokes.
-- **Play along with the recording**: Attach a full song or a backing track to your scores. Adjust the playback speed from 25% to 150% without changing the pitch, loop a passage (A–B) using the waveform, and make the most of the built-in speed trainer.
+- **Practice without distraction**: Enjoy a full-screen viewer (with vector rendering for Guitar Pro tabs) that remembers where you left off. Turn pages with the keyboard, a pedal or a click, and mark your songs and riffs mid-play in just two keystrokes.
+- **Play along with the recording**: Attach a full song or a backing track to your scores, or practise with the built-in metronome. Adjust the playback speed from 25% to 150% without changing the pitch, loop a passage (A–B) using the waveform, and make the most of the built-in speed trainer.
 - **Your music too**: The music library explores your audio files by artist, album and genre, with cover art and play queues.
 - **Follow your progress**: Your practice sessions are timed automatically. Find your history, detailed statistics and favourites at a glance.
 - **Your files belong to you**: Everything runs locally on your computer, with no account and no telemetry. Your original files are respected: the smart tidying mode renames your files safely, with a preview and undo.
@@ -61,6 +63,16 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
       <sub>The music library: your music, tags read from the files</sub>
     </td>
     <td width="50%" valign="top">
+      <a href="screenshots/en-dark/20-audiotheque-metadonnees-lot.webp"><img alt="Music library: edit the metadata of several tracks at once" src="screenshots/en-dark/20-audiotheque-metadonnees-lot.webp" width="400"></a><br>
+      <sub>Music library: edit the metadata of several tracks at once</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/en-dark/21-audiotheque-album-edition.webp"><img alt="Music library: an album edition chosen online, each file&#x27;s track and the fields taken, before saving" src="screenshots/en-dark/21-audiotheque-album-edition.webp" width="400"></a><br>
+      <sub>Music library: an album edition chosen online, each file's track and the fields taken, before saving</sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="screenshots/en-dark/15-audiotheque-lecture.webp"><img alt="The play queue and the player, with the listening indicator in the menu" src="screenshots/en-dark/15-audiotheque-lecture.webp" width="400"></a><br>
       <sub>The play queue and the player, with the listening indicator in the menu</sub>
     </td>
@@ -68,6 +80,38 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
 </table>
 
 ### Changelog
+
+#### 0.3.0 - 2026-11-28
+
+**Features**
+
+- Guitar Pro tabs (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`): the Scores Library recognises them and Practice shows them with a tablature drawn by Pupitre (never an image): rhythms under the staff, bars, tempi, sections and texts, and the techniques (palm mute, let ring, ties, hammer-ons and pull-offs in one arc per series, slides, bends held with a dotted line, finger and bar vibrato, harmonics, accents, staccato, ghost and dead notes, strummed chords, grace notes). Pages follow the reading area (one page, or two side by side), with no gap between them; one part is read at a time ("Instrument" list). Positions are bars: "Go to" a bar, songs, riffs, resume and history, and length in bars in the Scores Library. Hovering a note tells its bar, string, fret, duration and techniques; a note button beside the help opens the legend of the symbols, each with a small drawn example.
+- MusicXML (`.musicxml`, `.mxl`): the Scores Library lists them with a "coming soon" indicator; support in Practice is coming soon.
+- Practice: a tablature that asks for a capo shows "Capo N" in the title bar (a song's own capo takes precedence) and above the staff.
+- Scores Library: a click on an artist or a style in the list filters the library on it, as in the Music Library.
+- Notification area: each time closing the window leaves Pupitre running there, a system notification says so and how to open it again or quit (the icon may be hidden in a folded area). Its "Do not show again" button, or a setting under Appearance, turns it off.
+
+**Improvements**
+
+- Tablatures: a double bar line before each new section and a final bar (thin then thick) at the end of the score; vibratos use the standard SMuFL signs (Bravura font, SIL OFL): a tight wavy line for the fingers and a large thin zigzag for the whammy bar, each on its own line; the dot of a dotted eighth or shorter note sits above its beams; rests are now the standard Unicode musical symbols (Noto Music font, SIL OFL), and a section's double bar sits on the section's first bar.
+
+- Practice: the wheel scrolls further per notch; on a tab, one notch turns the page.
+- Synchronisation: a file moved or renamed outside Pupitre keeps its metadata even when its new place was seen by an earlier synchronisation, or when its content changed (same file name, as long as nothing is ambiguous).
+- Practice: the shortcut help closes with a cross at the top right (or Esc).
+- The status bar is gone: the synchronisation progress, its cancel button and "Refresh" are in the Scores Library header. "Resume", "Relocate file…" and "Forget" have an icon.
+- Music Library and Scores Library: Ctrl+click (Cmd on a Mac) in the left panel picks several artists, albums, genres or folders at once; the table shows what belongs to any of them.
+- Scores Library: "Style" is now called "Genre", like in the Music Library (search: `genre:` and `without:genre`; `style:` still works; rename template: `{genre}`).
+- Tooltips appear faster (0.2 s). A score's tooltip now lists its songs and says whether it has an audio track; a track row of the Music Library shows its cover.
+- Scores Library: "New score…", "Audio tracks…" and "Tidy up…" have an icon. In the details, a song's audio file, its listen button (icon, the text is in its tooltip) and its cross are on one line, and the file name opens the track in the Music Library.
+- Music Library: "Refresh" is an icon button, and the "Information taken from…" line is gone.
+
+- Volumes: the playlist and practice have separate, persistent current volumes (50 % by default); practice volume is shared between songs and synchronized with the practice player. The metronome volume remains independent.
+- Settings: the Music Library and audio output have separate sections; tag-writing permission is beside the Music Library folder, online lookup stays separate, and its information button reveals what is sent. The section navigation follows the page as you scroll. Each new song starts at 100 % speed without remembering changes; count-in is no longer a general setting and remains available in Practice, off by default.
+- Settings: without a Scores Library, metadata management explains how to choose one instead of showing an empty list; its actions have both an icon and a label. Under Practice, the inactivity value shares a line with its label and defaults to five minutes; the history explanation is available from an (i) beside its checkbox.
+
+**Fixes**
+
+- Flatpak: the installed version is now shown (`flatpak list`).
 
 #### 0.2.0 - 2026-11-20
 
@@ -183,16 +227,18 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
 
 **Pupitre** — Vos partitions et tablatures à portée de main, pour pratiquer chaque jour
 
-**Version 0.2.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.2.0)
+[Soutenir Pupitre sur Patreon](https://www.patreon.com/c/jerome_jouvie)
+
+**Version 0.3.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.3.0)
 
 ### Présentation
 
-Pupitre est l'application de bureau indispensable pour les musiciens qui croulent sous les partitions et tablatures en PDF ou en images. Elle transforme vos dossiers en une véritable bibliothèque musicale intelligente et en un pupitre numérique idéal pour répéter.
+Pupitre est l'application de bureau indispensable pour les musiciens qui croulent sous les partitions et tablatures en PDF, en images ou au format Guitar Pro. Elle transforme vos dossiers en une véritable bibliothèque musicale intelligente et en un pupitre numérique idéal pour répéter.
 
-- **Votre dossier, enfin organisé** : Pupitre indexe votre bibliothèque existante et détecte automatiquement les artistes, albums et titres à partir du nom de vos fichiers. Chaque partition peut être découpée en morceaux (avec pages et capodastre), enrichie de riffs, de styles et ajoutée à vos favoris.
+- **Votre dossier, enfin organisé** : Pupitre indexe votre bibliothèque existante et détecte automatiquement les artistes, albums et titres à partir du nom de vos fichiers. Chaque partition peut être découpée en morceaux (avec pages ou mesures et capodastre), enrichie de riffs, de genres et ajoutée à vos favoris.
 - **Retrouvée en une seconde** : Un champ de recherche universel ultra-rapide (tolérant aux fautes de frappe et aux accents) indexe titres, artistes et riffs. Un simple clic sur un résultat ouvre instantanément la partition à la page exacte.
-- **Pratiquer sans distraction** : Profitez d'une visionneuse en plein écran avec mémorisation de votre position de lecture. Tournez les pages au clavier, à la pédale ou au clic, et marquez vos morceaux et riffs en plein jeu en seulement deux touches.
-- **Jouer avec l'enregistrement** : Associez un morceau complet ou un backing track à vos partitions. Ajustez la vitesse de lecture de 25 % à 150 % sans altérer la hauteur de note, bouclez un passage (A–B) à l'aide de la forme d'onde et profitez de l'entraîneur de vitesse intégré.
+- **Pratiquer sans distraction** : Profitez d'une visionneuse en plein écran (avec rendu vectoriel pour les tablatures Guitar Pro) avec mémorisation de votre position de lecture. Tournez les pages au clavier, à la pédale ou au clic, et marquez vos morceaux et riffs en plein jeu en seulement deux touches.
+- **Jouer avec l'enregistrement** : Associez un morceau complet ou un backing track à vos partitions, ou répétez avec le métronome intégré. Ajustez la vitesse de lecture de 25 % à 150 % sans altérer la hauteur de note, bouclez un passage (A–B) à l'aide de la forme d'onde et profitez de l'entraîneur de vitesse intégré.
 - **Votre musique aussi** : L'audiothèque explore vos fichiers audio par artiste, album et genre, avec affichage des pochettes et gestion de listes de lecture.
 - **Suivre vos progrès** : Vos sessions de pratique sont chronométrées automatiquement. Retrouvez votre historique, vos statistiques détaillées et vos favoris en un clin d'œil.
 - **Vos fichiers vous appartiennent** : Tout fonctionne localement sur votre ordinateur, sans création de compte ni télémétrie. Vos fichiers originaux sont respectés : le mode de rangement intelligent renomme vos fichiers en toute sécurité avec un système d'aperçu et d'annulation.
@@ -238,6 +284,16 @@ Disponible en français et en anglais, avec un thème clair et un thème sombre,
       <sub>L'Audiothèque : votre musique, étiquettes lues dans les fichiers</sub>
     </td>
     <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/20-audiotheque-metadonnees-lot.webp"><img alt="Audiothèque : modifier en une fois les métadonnées de plusieurs morceaux" src="screenshots/fr-clair/20-audiotheque-metadonnees-lot.webp" width="400"></a><br>
+      <sub>Audiothèque : modifier en une fois les métadonnées de plusieurs morceaux</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/21-audiotheque-album-edition.webp"><img alt="Audiothèque : une édition d&#x27;album choisie en ligne, la piste de chaque fichier et les champs repris, avant d&#x27;enregistrer" src="screenshots/fr-clair/21-audiotheque-album-edition.webp" width="400"></a><br>
+      <sub>Audiothèque : une édition d'album choisie en ligne, la piste de chaque fichier et les champs repris, avant d'enregistrer</sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="screenshots/fr-clair/15-audiotheque-lecture.webp"><img alt="La liste de lecture et le lecteur, avec l&#x27;indicateur d&#x27;écoute dans le menu" src="screenshots/fr-clair/15-audiotheque-lecture.webp" width="400"></a><br>
       <sub>La liste de lecture et le lecteur, avec l'indicateur d'écoute dans le menu</sub>
     </td>
@@ -245,6 +301,38 @@ Disponible en français et en anglais, avec un thème clair et un thème sombre,
 </table>
 
 ### Journal des changements
+
+#### 0.3.0 - 2026-11-28
+
+**Fonctionnalités**
+
+- Tablatures Guitar Pro (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`) : la Partothèque les reconnaît et la Pratique les affiche avec une tablature dessinée par Pupitre (jamais une image) : rythmes sous la portée, mesures, tempos, sections et textes, et les techniques (palm mute, laisser sonner, liaisons, hammer-on et pull-off en un seul arc par série, glissés, tirés tenus en pointillés, vibratos à la main ou au levier, harmoniques, accents, staccato, notes fantômes et étouffées, accords grattés, appoggiatures). Les pages suivent la zone d'affichage (une page, ou deux côte à côte), sans espace entre elles ; on lit une partie à la fois (liste « Instrument »). Les positions sont des mesures : « Aller à » une mesure, morceaux, riffs, reprise et historique, et longueur en mesures dans la Partothèque. Survoler une note indique sa mesure, sa corde, sa case, sa durée et ses techniques ; un bouton « note » à côté de l'aide ouvre la légende des symboles, chacun avec un petit exemple dessiné.
+- MusicXML (`.musicxml`, `.mxl`) : la Partothèque les liste avec un indicateur « à venir » ; leur prise en charge dans la Pratique arrivera prochainement.
+- Pratique : une tablature qui demande un capodastre affiche « Capodastre N » dans la barre du haut (celui d'un morceau a la priorité) et au-dessus de la portée.
+- Partothèque : un clic sur un artiste ou un style de la liste filtre la partothèque dessus, comme dans l'Audiothèque.
+- Zone de notification : à chaque fois que la fermeture de la fenêtre laisse Pupitre actif dans la zone de notification, une notification du système le dit et explique comment rouvrir ou quitter (l'icône peut être cachée dans une zone repliée). Son bouton « Ne plus afficher », ou un réglage dans Apparence, la désactive.
+
+**Améliorations**
+
+- Tablatures : une double barre avant chaque nouvelle section et une barre de fin (fine puis épaisse) à la fin de la partition ; les vibratos utilisent les signes SMuFL standard (police Bravura, SIL OFL) : une ondulation serrée pour les doigts et un grand zigzag fin pour le levier, chacun sur sa ligne ; le point d'une croche pointée (ou plus brève) se place au-dessus de ses ligatures ; les silences sont désormais les symboles musicaux Unicode standard (police Noto Music, SIL OFL) ; la double barre d'une section est sur la première mesure de la section.
+
+- Pratique : la molette défile plus loin à chaque cran ; sur une tablature, un cran tourne la page.
+- Synchronisation : un fichier déplacé ou renommé hors de Pupitre garde ses métadonnées même quand sa nouvelle place a été vue lors d'une synchronisation précédente, ou que son contenu a changé (même nom de fichier, à condition qu'il n'y ait aucune ambiguïté).
+- Pratique : l'aide des raccourcis se ferme par une croix en haut à droite (ou Échap).
+- La barre d'état disparaît : l'avancement de la synchronisation, son interruption et le bouton « Actualiser » sont dans l'en-tête de la Partothèque. « Reprendre », « Relocaliser le fichier… » et « Oublier » ont une icône.
+- Audiothèque et Partothèque : Ctrl+clic (Cmd sur Mac) dans le panneau de gauche choisit plusieurs artistes, albums, genres ou dossiers à la fois ; le tableau montre ce qui appartient à l'un d'eux.
+- Partothèque : « Style » s'appelle maintenant « Genre », comme dans l'Audiothèque (recherche : `genre:` et `sans:genre` ; `style:` reste compris ; modèle de rangement : `{genre}`).
+- Les infobulles apparaissent plus vite (0,2 s). L'infobulle d'une partition liste ses morceaux et indique si elle a une piste audio ; une ligne de l'Audiothèque montre sa pochette.
+- Partothèque : « Nouvelle partition… », « Pistes audio… » et « Ranger… » ont une icône. Dans le détail, le fichier audio d'un morceau, son bouton d'écoute (une icône, le texte est dans l'infobulle) et sa croix sont sur une seule ligne, et le nom du fichier ouvre le morceau dans l'Audiothèque.
+- Audiothèque : « Actualiser » est un bouton-icône, et la ligne « Informations tirées… » a disparu.
+
+- Volumes : la liste de lecture et la pratique ont chacune un volume courant persistant (50 % par défaut) ; le volume de pratique est partagé entre les morceaux et synchronisé avec le lecteur de pratique. Le volume du métronome reste indépendant.
+- Réglages : l'Audiothèque et la sortie audio ont leurs propres sections ; l'autorisation d'écrire les étiquettes est avec le dossier musical, et le bouton d'information de la recherche en ligne révèle ce qui est envoyé. La navigation suit la section affichée. La vitesse repart à 100 % à chaque nouveau morceau sans être mémorisée ; le décompte n'est plus un réglage général et reste disponible dans la pratique, désactivé par défaut.
+- Réglages : sans Partothèque, la gestion des métadonnées explique comment la choisir au lieu d'afficher une liste vide ; ses actions ont une icône et un libellé. Dans Pratique, le délai d'inactivité est sur la même ligne que sa valeur et vaut cinq minutes par défaut ; l'explication de l'historique est accessible par un (i) à côté de sa case.
+
+**Correctifs**
+
+- Flatpak : la version installée s'affiche maintenant (`flatpak list`).
 
 #### 0.2.0 - 2026-11-20
 

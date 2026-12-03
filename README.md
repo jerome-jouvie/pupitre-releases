@@ -8,7 +8,7 @@
 
 [Support Pupitre on Patreon](https://www.patreon.com/c/jerome_jouvie)
 
-**Version 0.3.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.3.0)
+**Version 0.4.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.4.0)
 
 ### About
 
@@ -23,6 +23,8 @@ Pupitre is the must-have desktop app for musicians buried under scores and tabs 
 - **Your files belong to you**: Everything runs locally on your computer, with no account and no telemetry. Your original files are respected: the smart tidying mode renames your files safely, with a preview and undo.
 
 Available in English and French, with a light and a dark theme, Pupitre runs on Linux, Windows and macOS.
+
+**First launch on macOS**: the application is not notarised by Apple (that needs a paid developer account), so macOS blocks a copy downloaded with a browser the first time. Open *System Settings → Privacy & Security* and choose *Open Anyway*, or run `xattr -dr com.apple.quarantine /Applications/Pupitre.app` in a terminal once. Later updates made from inside Pupitre do not ask again.
 
 ### Screenshots
 
@@ -90,6 +92,40 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
 </table>
 
 ### Changelog
+
+#### 0.4.0 - 2026-12-04
+
+**Features**
+
+- Search: Guitar Pro tablature instrument part names, section markers, and beat free texts ("Couplet 1", "Solo"…) are now indexed for full-text search, with dedicated `partie:`/`part:` and `section:` operators (and `riff:` matching both user riffs and tablature sections/texts); clicking a matched section opens the tablature directly at its bar.
+- Practice & Library: riffs can now span a range (start and optional end page/bar), across forms, JSON export/import, Favorites, search (`riff:`), "Go to", and the page ruler; clicking or dragging bars in the tablature viewer (or dragging on the page ruler) selects a range to pre-fill a riff.
+- Practice: a Guitar Pro tablature can be played in rhythm — a cursor sweeps the bars at the tempi written in the file (each bar's own tempo, inherited when absent), times a user speed from 25 % to 300 %, turns the page by itself, and keeps the metronome — when it is on — on the tempo and beat of the bar being played, even while paused (it clicks the bar shown), its clicks falling exactly on the beat starts.
+- Practice: Guitar Pro tabs carrying a tabber/transcriber credit show it under the header subtitle.
+- Updates: `pupitre --update` looks for the latest release and installs it without opening a window (`--update --check` only tells whether there is one; `--version` and `--help` exist); the checks are the same as in the update dialog (signed checksum, newer final release).
+
+**Improvements**
+
+- Search: the global search results overlay now expands up to 680 px wide and adapts its height up to 680 px to the window so more matching items are visible at once.
+- Practice: added a Stop button next to Play/Pause when tablature playback is running or paused, and removed page turning on side clicks so clicks and drags in the viewer are reserved for bar selection.
+- Scores Library: selecting a Guitar Pro tablature with an empty title or artist also suggests pre-filling them from the file's embedded metadata (`Score.title`, `Score.artist`), alongside the file name.
+- Scores Library: Guitar Pro tablatures now show a miniature of their first page in the grid view instead of a "TAB" placeholder, and grid thumbnails invert in dark mode.
+- Practice: starting, resuming, or seeking by clicking a bar during tablature playback plays a 1-bar count-in first — showing the target bar, pulsing the cursor, and displaying a countdown (`4, 3, 2, 1…`) above it in sync with the beat lights (with metronome clicks when on/paused, or silent lights when off).
+- Practice: the metronome is paused when tablature playback reaches the end of the score.
+- Practice: the selected instrument part ("Instrument" list) of a Guitar Pro tablature is remembered per score, just like its work tempo.
+- Practice: the metronome volume is now a direct inline slider placed between Metronome and Play/Pause, followed by BPM and beat lights (lights are shown whenever the metronome or playback is active).
+- Practice: a playback line under the toolbar holds the metronome chip next to the play button, and — while the metronome clicks or the cursor runs — the tempo they share right after them: − and + buttons move the bar's beats per minute by 1, a held button keeping on changing it (they drive the remembered speed factor), in place of the percent field. The chip reflects the real metronome state and keeps its own controls (a Volume menu and the meter lights). A tablature's rhythm is taken from the file as soon as it opens, and the metronome follows the three playback states: stopped, it plays by itself at the user's own tempo; playing, it follows the score — pausing silences it once, so starting it during a pause is the user's move and it keeps clicking; resuming brings its clicks back exactly on the next beat start; off, the playback never touches it. While the playback runs or holds a position, a click on the score moves the cursor to the bar clicked — on either page of a two-page spread, the pages staying put (they turn only when the cursor leaves them). Leaving the tablature view hands it back to the user (playing again if a pause had silenced it), and leaving the practice screen stops it. While the playback is stopped the tempo shown — and moved by − and + or typed in — is the metronome's own; while it plays or is paused it is the bar's beats per minute, and the value can be typed in. The practised tempo is remembered per score: one never practised starts at the file's own tempo, or at 90 beats a minute when the file writes none.
+- Favorites, History, Practice: the "Surprise me", "Clear the history…" and "Practice" buttons always show an icon.
+
+**Fixes**
+
+- Practice: a bar range can now be selected by dragging or `Shift+click` even when tablature playback is paused (a plain click still moves the playback cursor to the clicked bar).
+- Practice: pressing Play after tablature playback reaches the end of the score or of a selected section now restarts from the beginning of the score or section (unless the user moved to another bar in between).
+- Scores Library: name-based move reassociation no longer mistakes two different editions of a score sharing the same file name when their page or bar counts differ.
+- Scores Library: reassociating a PDF score to a Guitar Pro file by name (or relocating across page-based and bar-based formats) clears page-based song bounds, riffs, and reading position so they are not misread as bar numbers.
+- Practice: the metronome no longer double-triggers clicks at bar boundaries during non-integer BPM playback, and smooths volume changes per frame.
+- Practice: Guitar Pro tabs no longer show a first-voice rest where a note of the second voice starts.
+- Windows: a video link containing `&` (for example a YouTube link with a start time) now opens whole in the browser instead of being cut at the `&`.
+- Linux: the `.rpm` and `.deb` packages now declare the window libraries Pupitre loads while running, so it starts on a minimal system (it stopped with a missing `libXcursor` on a bare Fedora).
 
 #### 0.3.0 - 2026-11-28
 
@@ -239,7 +275,7 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
 
 [Soutenir Pupitre sur Patreon](https://www.patreon.com/c/jerome_jouvie)
 
-**Version 0.3.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.3.0)
+**Version 0.4.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.4.0)
 
 ### Présentation
 
@@ -254,6 +290,8 @@ Pupitre est l'application de bureau indispensable pour les musiciens qui croulen
 - **Vos fichiers vous appartiennent** : Tout fonctionne localement sur votre ordinateur, sans création de compte ni télémétrie. Vos fichiers originaux sont respectés : le mode de rangement intelligent renomme vos fichiers en toute sécurité avec un système d'aperçu et d'annulation.
 
 Disponible en français et en anglais, avec un thème clair et un thème sombre, Pupitre est compatible sous Linux, Windows et macOS.
+
+**Premier lancement sous macOS** : l’application n’est pas notarisée par Apple (cela demande un compte développeur payant) : macOS bloque donc une copie téléchargée avec un navigateur la première fois. Ouvrez *Réglages Système → Confidentialité et sécurité* et choisissez *Ouvrir quand même*, ou lancez une fois `xattr -dr com.apple.quarantine /Applications/Pupitre.app` dans un terminal. Les mises à jour faites depuis Pupitre ne le redemandent pas.
 
 ### Captures d'écran
 
@@ -321,6 +359,40 @@ Disponible en français et en anglais, avec un thème clair et un thème sombre,
 </table>
 
 ### Journal des changements
+
+#### 0.4.0 - 2026-12-04
+
+**Fonctionnalités**
+
+- Recherche : les noms des parties, les sections et les textes libres (riffs) d'une tablature Guitar Pro (« Couplet 1 », « Solo »…) sont désormais indexés pour la recherche plein texte, avec les opérateurs dédiés `partie:`/`part:` et `section:` (et `riff:` couvrant aussi les sections/textes de tablature) ; cliquer sur une section ouvre directement la tablature à la bonne mesure.
+- Pratique & Partothèque : un riff peut désormais couvrir une plage (début et fin optionnelle, en pages ou mesures), dans les formulaires, l'export/import JSON, les Favoris, la recherche (`riff:`), « Aller à » et la frise des pages ; un clic ou glisser sur les mesures dans la visionneuse (ou sur la frise) sélectionne la plage pour pré-remplir le riff.
+- Pratique : une tablature Guitar Pro se joue en rythme — un curseur balaye les mesures au tempo écrit dans le fichier (tempo propre à chaque mesure, hérité quand il manque), multiplié par une vitesse saisissable de 25 % à 300 %, tourne les pages tout seul, et cale le métronome — quand il est activé — sur le tempo et la mesure en cours, y compris en pause (il joue la mesure affichée), ses bips tombant exactement sur les débuts de temps.
+- Pratique : les tablatures Guitar Pro portant une mention de transcripteur l'affichent sous le sous-titre de l'en-tête.
+- Mises à jour : `pupitre --update` cherche la dernière version et l'installe sans ouvrir de fenêtre (`--update --check` dit seulement s'il y en a une ; `--version` et `--help` existent) ; les vérifications sont celles du dialogue de mise à jour (somme signée, version finale plus récente).
+
+**Améliorations**
+
+- Recherche : le panneau de résultats de la recherche globale s'élargit désormais jusqu'à 680 px et adapte sa hauteur jusqu'à 680 px selon la fenêtre pour afficher davantage de résultats à la fois.
+- Pratique : ajout d'un bouton Arrêter à côté de Lire/Pause lorsque la lecture de la tablature est démarrée, et retrait du changement de page au clic sur les bords afin de réserver le clic et le glisser à la sélection des mesures.
+- Partothèque : sélectionner une tablature Guitar Pro dont le titre ou l'artiste est vide propose aussi de les pré-remplir à partir des métadonnées du fichier (`Score.title`, `Score.artist`), en plus du nom de fichier.
+- Partothèque : les tablatures Guitar Pro affichent désormais une miniature de leur première page dans la vue en grille au lieu du repère « TAB », et les miniatures de la grille s'inversent en thème sombre.
+- Pratique : le démarrage, la reprise ou le repositionnement par clic sur une mesure lors de la lecture d'une tablature commence par un décompte d'une mesure — en affichant la mesure cible, en animant le curseur et en affichant un compte à rebours (`4, 3, 2, 1…`) au-dessus de lui en rythme avec les voyants (avec le métronome s'il est démarré ou en pause, ou uniquement les voyants s'il est désactivé).
+- Pratique : le métronome est mis en pause lorsque la lecture d'une tablature atteint la fin de la partition.
+- Pratique : la partie choisie (liste « Instrument ») d'une tablature Guitar Pro est mémorisée par partition, comme son tempo de travail.
+- Pratique : le volume du métronome est désormais un curseur direct en ligne placé entre Métronome et Lire/Pause, suivi du BPM puis des voyants de mesure (les voyants sont affichés dès que le métronome ou la lecture est actif).
+- Pratique : une ligne de lecture sous la barre d'outils porte la puce Métronome à côté du bouton Lire, et — quand le métronome clique ou que le curseur avance — le tempo qu'ils partagent, à la suite des contrôles : les boutons − et + font varier le bpm ressenti de la mesure de 1, un appui maintenu le faisant varier en continu (ils pilotent le facteur de vitesse mémorisé), à la place du champ de pourcentage. La puce reflète l'état réel du métronome et garde ses contrôles (menu Volume et lumières de mesure). Le rythme d'une tablature est pris dans le fichier dès son ouverture, et le métronome suit les trois états de la lecture : arrêtée, il joue de lui-même au réglage de l'utilisateur ; en lecture, il suit la partition — la pause le rend silencieux une seule fois, et le démarrer pendant une pause est votre geste, il continue de cliquer ; la reprise remet ses bips exactement sur le temps suivant ; désactivé, la lecture ne l'affecte pas. Lecture en cours ou en pause, un clic sur la partition déplace le curseur au début de la mesure cliquée — sur l'une ou l'autre page d'un affichage double, les pages restant en place (elles ne tournent que quand le curseur les quitte). Quitter la vue tablature lui rend vos réglages (en le faisant rejouer si une pause l'avait tu), et quitter l'écran de pratique l'arrête. Lecture arrêtée, le tempo affiché — et déplacé par − et + ou tapé au clavier — est celui du métronome ; en lecture ou en pause, c'est le bpm ressenti de la mesure, et la valeur se tape aussi au clavier. Le tempo de travail est mémorisé par partition : une partition jamais pratiquée démarre au tempo du fichier, ou à 90 bpm ressentis quand le fichier n'en écrit aucun.
+- Favoris, Historique, Pratique : les boutons « Au hasard », « Effacer l'historique… » et « Pratiquer » affichent toujours une icône.
+
+**Correctifs**
+
+- Pratique : il est désormais possible de sélectionner une plage de mesures par glisser ou `Maj+clic` même lorsque la lecture de la tablature est en pause (un clic simple continue de placer le curseur sur la mesure cliquée).
+- Pratique : appuyer sur Lire après la fin de la lecture de la partition ou d'une section reprend désormais au début de la partition ou de la section (sauf si l'utilisateur a changé de mesure entre-temps).
+- Partothèque : la réassociation par nom ne confond plus deux éditions différentes d'une partition portant le même nom lorsque leur nombre de pages ou de mesures diffère.
+- Partothèque : la réassociation d'un PDF vers un fichier Guitar Pro par son nom (ou la relocalisation entre un format paginé et un format mesuré) efface les bornes de morceaux, les riffs et la position de reprise en pages afin qu'ils ne soient pas lus comme des numéros de mesure.
+- Pratique : le métronome ne déclenche plus de doubles clics aux changements de mesure lors d'une lecture à BPM non entier, et lisse les variations de volume à chaque échantillon.
+- Pratique : les tablatures Guitar Pro n'affichent plus le silence de la première voix là où une note de la seconde voix commence.
+- Windows : un lien vidéo contenant `&` (par exemple un lien YouTube avec un temps de départ) s'ouvre maintenant en entier dans le navigateur au lieu d'être coupé au `&`.
+- Linux : les paquets `.rpm` et `.deb` déclarent maintenant les bibliothèques de fenêtre que Pupitre charge en cours d'exécution : il démarre sur un système minimal (il s'arrêtait faute de `libXcursor` sur un Fedora nu).
 
 #### 0.3.0 - 2026-11-28
 

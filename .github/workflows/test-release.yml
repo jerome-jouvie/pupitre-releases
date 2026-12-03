@@ -1,0 +1,291 @@
+# Tests of the files of a published Pupitre release, on real machines (Windows x64 and arm64, macOS on both
+# processors, Ubuntu 22.04 and 24.04, Fedora). It builds NOTHING and holds no source code: it downloads
+# the release's own files and uses them as a user would (install, start, upgrade, remove). The files are
+# made on the author's machine; this repository only publishes them (docs/release-process.md of the source).
+#
+# It runs when a release is published, and by hand (Actions > Release tests > Run workflow) for any
+# release. It changes nothing: no file is uploaded, no release is touched.
+name: Release tests
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release to test (v0.3.0); empty: the latest one"
+        required: false
+        default: ""
+      allow_missing:
+        description: "An older release may lack some formats (do not fail on a missing file)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  prepare:
+    name: Which release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.which.outputs.tag }}
+      version: ${{ steps.which.outputs.version }}
+      msi_version: ${{ steps.which.outputs.msi_version }}
+      previous: ${{ steps.which.outputs.previous }}
+      latest: ${{ steps.which.outputs.latest }}
+    steps:
+      - id: which
+        run: |
+          tag="${{ github.event.release.tag_name || inputs.tag }}"
+          [ -n "$tag" ] || tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          # A release published with its files can fire this event before the last file is there: wait until
+          # the signature of the checksums is present and the list of files has stopped growing.
+          names() { gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort; }
+          last=""
+          for _ in $(seq 60); do
+            now="$(names)"
+            if [ -n "$now" ] && [ "$now" = "$last" ] && grep -qx 'SHA256SUMS.sig' <<< "$now"; then break; fi
+            last="$now"
+            sleep 20
+          done
+          grep -qx 'SHA256SUMS.sig' <<< "$(names)" || { echo "the release $tag has no SHA256SUMS.sig"; exit 1; }
+          version="${tag#v}"
+          # The release before this one, for the upgrade test (none for the first release).
+          previous="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 30 --exclude-drafts --exclude-pre-releases \
+            --json tagName --jq '.[].tagName' | awk -v t="$tag" 'f{print; exit} $0==t{f=1}')"
+          # The release the program's own update looks for: the latest published one.
+          latest="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          { echo "tag=$tag"; echo "version=$version"; echo "msi_version=${version%%-*}"; echo "previous=$previous"; echo "latest=${latest#v}"; } >> "$GITHUB_OUTPUT"
+          echo "testing $tag (previous: ${previous:-none})"
+
+  files:
+    name: Names, checksums and signature
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download "${{ needs.prepare.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --dir assets
+      - run: pip install cryptography
+      - run: python3 .github/scripts/check_release.py assets ${{ inputs.allow_missing && '--allow-missing' || '' }}
+
+  linux:
+    name: Linux (${{ matrix.os }})
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    env:
+      SHOT_DIR: ${{ github.workspace }}/shots   # pictures of the screen, one per start (smoke.sh)
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download "${{ needs.prepare.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --dir assets --pattern '*-linux-x64*'
+      - name: Libraries to open a window without a screen (software Vulkan)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb mesa-vulkan-drivers libvulkan1 libgl1 libegl1 \
+            libxkbcommon-x11-0 desktop-file-utils
+          sudo apt-get install -y --no-install-recommends libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+      - name: The ImageMagick that takes the pictures
+        run: sudo apt-get install -y --no-install-recommends imagemagick
+      - name: The bare program
+        run: |
+          bare="$(ls assets/pupitre-*-linux-x64)"
+          chmod +x "$bare"
+          xvfb-run -a bash .github/scripts/smoke.sh "$PWD/$bare" Unmanaged
+      - name: The AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"   # the runners have no FUSE
+        run: |
+          image="$(ls assets/pupitre-*.AppImage)"
+          chmod +x "$image"
+          xvfb-run -a bash .github/scripts/smoke.sh "$PWD/$image" AppImage
+      - name: The tar.gz (per-user install.sh, then uninstall)
+        run: |
+          mkdir tarball && tar -xzf assets/pupitre-*-linux-x64.tar.gz -C tarball
+          installer="$(find tarball -name install.sh | head -n1)"
+          sh "$installer"
+          test -x "$HOME/.local/bin/pupitre"
+          desktop-file-validate "$HOME/.local/share/applications/pupitre.desktop"
+          test -f "$HOME/.local/share/icons/hicolor/scalable/apps/pupitre.svg"
+          xvfb-run -a bash .github/scripts/smoke.sh "$HOME/.local/bin/pupitre" LinuxPortable
+          sh "$installer" --uninstall
+          test ! -e "$HOME/.local/bin/pupitre" && test ! -e "$HOME/.local/share/applications/pupitre.desktop"
+      - name: The .deb (install, start, remove)
+        run: |
+          sudo apt-get install -y ./assets/pupitre-*-linux-x64.deb
+          dpkg -s pupitre | grep -E '^(Package|Version|Architecture|Maintainer):'
+          desktop-file-validate /usr/share/applications/pupitre.desktop
+          xvfb-run -a bash .github/scripts/smoke.sh /usr/bin/pupitre Deb
+          sudo apt-get remove -y pupitre
+          test ! -e /usr/bin/pupitre && test ! -e /usr/share/applications/pupitre.desktop
+      - name: The command line (version, and no newer release than this one)
+        run: |
+          bare="$(ls $PWD/assets/pupitre-*-linux-x64)"
+          out="$(timeout 20 "$bare" --version 2>&1 < /dev/null || true)"
+          case "$out" in
+            Pupitre\ *) ;;
+            *) echo "SKIP: this release has no command line (it opened its window)"; exit 0 ;;
+          esac
+          echo "$out"
+          grep -q "^Pupitre ${{ needs.prepare.outputs.version }} " <<< "$out"
+          if [ "${{ needs.prepare.outputs.version }}" = "${{ needs.prepare.outputs.latest }}" ]; then
+            "$bare" --update --check | tee check.txt
+            grep -q "^up to date" check.txt
+          fi
+      - name: Update from the previous release (AppImage, then per-user tar.gz) with its own command
+        if: needs.prepare.outputs.previous != ''
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: |
+          gh release download "${{ needs.prepare.outputs.previous }}" --repo "$GITHUB_REPOSITORY" --dir previous \
+            --pattern '*-linux-x64.AppImage' --pattern '*-linux-x64.tar.gz'
+          image="$(ls $PWD/previous/pupitre-*.AppImage)"
+          chmod +x "$image"
+          xvfb-run -a bash .github/scripts/update.sh "$image" AppImage "${{ needs.prepare.outputs.latest }}"
+          mkdir previous-tarball && tar -xzf previous/pupitre-*-linux-x64.tar.gz -C previous-tarball
+          sh "$(find previous-tarball -name install.sh | head -n1)"
+          xvfb-run -a bash .github/scripts/update.sh "$HOME/.local/bin/pupitre" LinuxPortable "${{ needs.prepare.outputs.latest }}"
+      - name: The pictures of the screen
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: screenshots-linux-${{ matrix.os }}
+          path: shots
+          if-no-files-found: ignore
+
+  rpm:
+    name: Fedora (.rpm)
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container: fedora:latest
+    steps:
+      - name: Tools and libraries
+        run: dnf install -y git gh xorg-x11-server-Xvfb mesa-vulkan-drivers mesa-dri-drivers desktop-file-utils which
+      - uses: actions/checkout@v5
+      - run: gh release download "${{ needs.prepare.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --dir assets --pattern '*-linux-x64.rpm'
+      - name: Install
+        run: |
+          dnf install -y ./assets/pupitre-*-linux-x64.rpm
+          rpm -qi pupitre | grep -E '^(Name|Version|Architecture|Packager|Vendor)'
+          desktop-file-validate /usr/share/applications/pupitre.desktop
+      - name: Start on a minimal system (the package pulls in the window libraries it loads)
+        run: xvfb-run -a bash .github/scripts/smoke.sh /usr/bin/pupitre Rpm
+      - name: Remove
+        run: |
+          dnf remove -y pupitre
+          test ! -e /usr/bin/pupitre
+
+  windows:
+    name: Windows ${{ matrix.arch }}
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: windows-latest }
+          - { arch: arm64, runner: windows-11-arm }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Where the pictures of the screen go (smoke.ps1 takes one per start)
+        shell: pwsh
+        run: Add-Content -Path $env:GITHUB_ENV -Value "SHOT_DIR=$env:RUNNER_TEMP\shots"
+      - name: Download this release, and the previous one for the upgrade
+        shell: pwsh
+        run: |
+          gh release download "${{ needs.prepare.outputs.tag }}" --repo $env:GITHUB_REPOSITORY --dir assets --pattern "*-windows-${{ matrix.arch }}*"
+          if ("${{ needs.prepare.outputs.previous }}") {
+            gh release download "${{ needs.prepare.outputs.previous }}" --repo $env:GITHUB_REPOSITORY --dir previous --pattern "*-windows-${{ matrix.arch }}.msi" --pattern "*-windows-${{ matrix.arch }}-portable.zip"
+          }
+          Get-ChildItem assets, previous -ErrorAction SilentlyContinue | Format-Table Name, Length
+      - name: The MSI (install, start, upgrade, refuse a downgrade, remove)
+        id: msi
+        shell: pwsh
+        run: |
+          $msi = (Get-ChildItem assets -Filter "*-windows-${{ matrix.arch }}.msi").FullName
+          $old = Get-ChildItem previous -Filter "*.msi" -ErrorAction SilentlyContinue | Select-Object -First 1
+          $arguments = @{ Msi = $msi; Version = "${{ needs.prepare.outputs.msi_version }}"; Arch = "${{ matrix.arch }}" }
+          if ($old) { $arguments.PreviousMsi = $old.FullName }
+          & .github\scripts\msi.ps1 @arguments
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: The logs of the installer, to read what went wrong
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: msi-logs-${{ matrix.arch }}
+          path: ${{ runner.temp }}\msi-logs
+          if-no-files-found: ignore
+      - name: The portable archive and the bare program
+        if: always()
+        shell: pwsh
+        run: |
+          $zip = (Get-ChildItem assets -Filter "*-windows-${{ matrix.arch }}-portable.zip").FullName
+          $exe = (Get-ChildItem assets -Filter "*-windows-${{ matrix.arch }}.exe").FullName
+          & .github\scripts\portable.ps1 -Zip $zip -Exe $exe
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Update from the previous release with its own command (portable, then MSI)
+        if: always() && needs.prepare.outputs.previous != ''
+        shell: pwsh
+        run: |
+          $latest = "${{ needs.prepare.outputs.latest }}"
+          $zip = Get-ChildItem previous -Filter "*-windows-${{ matrix.arch }}-portable.zip" | Select-Object -First 1
+          if ($zip) {
+            $dir = Join-Path $env:RUNNER_TEMP "previous-portable"
+            Expand-Archive -Path $zip.FullName -DestinationPath $dir -Force
+            & .github\scripts\update.ps1 -Program (Join-Path $dir "pupitre.exe") -Channel WindowsPortable -Latest $latest -DataDir portable
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          $msi = Get-ChildItem previous -Filter "*.msi" | Select-Object -First 1
+          if ($msi) {
+            $p = Start-Process msiexec.exe -ArgumentList @("/i", "`"$($msi.FullName)`"", "/qn", "/norestart") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { Write-Host "the previous MSI does not install ($($p.ExitCode))"; exit 1 }
+            & .github\scripts\update.ps1 -Program (Join-Path $env:LOCALAPPDATA "Programs\Pupitre\pupitre.exe") -Channel WindowsMsi -Latest $latest
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+      - name: The pictures of the screen
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: screenshots-windows-${{ matrix.arch }}
+          path: ${{ runner.temp }}\shots
+          if-no-files-found: ignore
+
+  macos:
+    name: macOS (${{ matrix.runner }})
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]   # Apple silicon, then Intel
+    env:
+      SHOT_DIR: ${{ github.workspace }}/shots   # pictures of the screen (smoke.sh, macos.sh)
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download "${{ needs.prepare.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --dir assets --pattern '*-macos-universal*'
+      - name: The previous release, for the update
+        if: needs.prepare.outputs.previous != ''
+        run: gh release download "${{ needs.prepare.outputs.previous }}" --repo "$GITHUB_REPOSITORY" --dir previous --pattern '*-macos-universal.zip'
+      - name: The application (zip) and the disk image (.dmg)
+        run: |
+          previous="$(ls previous/pupitre-*-macos-universal.zip 2>/dev/null | head -n1 || true)"
+          bash .github/scripts/macos.sh assets/pupitre-*-macos-universal.zip assets/pupitre-*-macos-universal.dmg "${{ needs.prepare.outputs.version }}" "$previous" "${{ needs.prepare.outputs.latest }}"
+      - name: The pictures of the screen
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: screenshots-macos-${{ matrix.runner }}
+          path: shots
+          if-no-files-found: ignore

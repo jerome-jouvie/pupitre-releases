@@ -71,6 +71,16 @@ Available in English and French, with a light and a dark theme, Pupitre runs on 
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="screenshots/en-dark/25-pratique-tablature-lecture-intervalle.webp"><img alt="Tab: the rhythm playback stays within the selected range of bars" src="screenshots/en-dark/25-pratique-tablature-lecture-intervalle.webp" width="400"></a><br>
+      <sub>Tab: the rhythm playback stays within the selected range of bars</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="screenshots/en-dark/26-pratique-riff-creation.webp"><img alt="Creating a riff on the selected range of bars: the form is already filled in" src="screenshots/en-dark/26-pratique-riff-creation.webp" width="400"></a><br>
+      <sub>Creating a riff on the selected range of bars: the form is already filled in</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="screenshots/en-dark/12-audiotheque.webp"><img alt="The music library: your music, tags read from the files" src="screenshots/en-dark/12-audiotheque.webp" width="400"></a><br>
       <sub>The music library: your music, tags read from the files</sub>
     </td>
@@ -334,6 +344,16 @@ Disponible en français et en anglais, avec un thème clair et un thème sombre,
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp"><img alt="Tablature Guitar Pro : affichage sur deux pages côte à côte" src="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
       <sub>Tablature Guitar Pro : affichage sur deux pages côte à côte</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/25-pratique-tablature-lecture-intervalle.webp"><img alt="Tablature : la lecture en rythme se limite à la plage de mesures sélectionnée" src="screenshots/fr-clair/25-pratique-tablature-lecture-intervalle.webp" width="400"></a><br>
+      <sub>Tablature : la lecture en rythme se limite à la plage de mesures sélectionnée</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/26-pratique-riff-creation.webp"><img alt="Créer un riff sur la plage de mesures sélectionnée : le formulaire est déjà rempli" src="screenshots/fr-clair/26-pratique-riff-creation.webp" width="400"></a><br>
+      <sub>Créer un riff sur la plage de mesures sélectionnée : le formulaire est déjà rempli</sub>
     </td>
   </tr>
   <tr>

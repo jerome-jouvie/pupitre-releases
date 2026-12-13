@@ -87,8 +87,8 @@ The application is not notarised by Apple (that needs a paid developer account),
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="screenshots/en-dark/31-composer-swing-blues.webp"><img alt="Blues swing / triplet feel indicator" src="screenshots/en-dark/31-composer-swing-blues.webp" width="400"></a><br>
-      <sub>Blues swing / triplet feel indicator</sub>
+      <a href="screenshots/en-dark/31-composer-swing-blues.webp"><img alt="Composing and editing Guitar Pro tablatures" src="screenshots/en-dark/31-composer-swing-blues.webp" width="400"></a><br>
+      <sub>Composing and editing Guitar Pro tablatures</sub>
     </td>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/12-audiotheque.webp"><img alt="The music library: your music, tags read from the files" src="screenshots/en-dark/12-audiotheque.webp" width="400"></a><br>
@@ -350,8 +350,8 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="screenshots/fr-clair/31-composer-swing-blues.webp"><img alt="Indicateur de swing / triolet blues" src="screenshots/fr-clair/31-composer-swing-blues.webp" width="400"></a><br>
-      <sub>Indicateur de swing / triolet blues</sub>
+      <a href="screenshots/fr-clair/31-composer-swing-blues.webp"><img alt="Composition et édition de tablatures Guitar Pro" src="screenshots/fr-clair/31-composer-swing-blues.webp" width="400"></a><br>
+      <sub>Composition et édition de tablatures Guitar Pro</sub>
     </td>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/12-audiotheque.webp"><img alt="L&#x27;Audiothèque : votre musique, étiquettes lues dans les fichiers" src="screenshots/fr-clair/12-audiotheque.webp" width="400"></a><br>

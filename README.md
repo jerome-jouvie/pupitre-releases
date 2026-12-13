@@ -8,7 +8,7 @@
 
 [Support Pupitre on Patreon](https://www.patreon.com/c/jerome_jouvie)
 
-**Version 0.4.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.4.0)
+**Version 0.5.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.5.0)
 
 ### About
 
@@ -108,6 +108,24 @@ The application is not notarised by Apple (that needs a paid developer account),
 </table>
 
 ### Changelog
+
+#### 0.5.0 - 2026-12-13
+
+**Features**
+
+- Composer (Pupitre Plume): a new screen lets you create and edit Guitar Pro tablatures (`.gp`) directly inside Pupitre (or from Practice and score details), with a full tool panel (tracks, tuning presets, capo, MIDI instrument, voices, bars, rhythm, techniques, bend curve editor, dynamics, fingerings, metadata, and audio playback), direct keyboard/mouse note entry, automatic local drafts, and explicit saving that never modifies existing files on its own.
+
+**Improvements**
+
+- Simpler navigation: Favorites and History are now tabs inside Practice (alongside Home, which keeps a preview of your favorites and a "See all" link). Clicking Practice closes the open score and returns to Home; `Ctrl+Shift+F` and `Ctrl+Shift+H` open Favorites and History directly, while Instruments and Music move to `Ctrl+3` and `Ctrl+4`.
+- Practice (tablature viewer): secondary voices (voice 2, voice 3, etc.) now each get their own rhythm band of equal height stacked below the main voice, in muted ink.
+- Practice (tablature playback): the cursor now crosses an empty bar smoothly from start to end (instead of stopping at its end), and scores without a written tempo default to 90 BPM instead of 120 BPM.
+
+**Fixes**
+
+- Practice: a tablature file with a tempo of 0 no longer breaks rhythmic playback (it is treated as the slowest possible tempo).
+- Practice: selecting a single bar or a range matching an existing riff no longer offers to create a new riff in the top bar; opening the riff form from the Annotations panel pre-fills the selected bar range.
+- Practice: opening another score no longer keeps the bars selected on the previous one.
 
 #### 0.4.0 - 2026-12-04
 
@@ -247,7 +265,7 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 [Soutenir Pupitre sur Patreon](https://www.patreon.com/c/jerome_jouvie)
 
-**Version 0.4.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.4.0)
+**Version 0.5.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.5.0)
 
 ### Présentation
 
@@ -347,6 +365,24 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 </table>
 
 ### Journal des changements
+
+#### 0.5.0 - 2026-12-13
+
+**Fonctionnalités**
+
+- Composer (Pupitre Plume) : un nouvel écran permet de créer et d'éditer des tablatures Guitar Pro (`.gp`) directement dans Pupitre (ou depuis Pratique et le détail d'une partition), avec un panneau d'outils complet (pistes, accordages prédéfinis, capodastre, instrument MIDI, voix, mesures, rythme, techniques, courbe de bend, nuances, doigtés, métadonnées et lecture audio), saisie directe au clavier ou à la souris, brouillons locaux automatiques et enregistrement explicite qui ne modifie jamais les fichiers existants de sa propre initiative.
+
+**Améliorations**
+
+- Navigation simplifiée : Favoris et Historique deviennent des onglets de Pratique (avec l'Accueil, qui garde un aperçu des favoris et un lien « Tout voir »). Un clic sur Pratique ferme la partition ouverte et revient à l'accueil ; `Ctrl+Maj+F` et `Ctrl+Maj+H` ouvrent directement les favoris et l'historique, et Instruments et Musique passent sur `Ctrl+3` et `Ctrl+4`.
+- Pratique (visionneuse de tablatures) : chaque voix secondaire (voix 2, voix 3…) dispose désormais de sa propre bande rythmique de même hauteur empilée sous la voix principale, en teinte atténuée.
+- Pratique (lecture des tablatures) : le curseur traverse désormais une mesure vide de façon continue du début à la fin (au lieu de s'arrêter à son extrémité), et les partitions sans tempo indiqué démarrent à 90 BPM par défaut au lieu de 120 BPM.
+
+**Correctifs**
+
+- Pratique : un fichier de tablature indiquant un tempo de 0 ne casse plus la lecture rythmée (il est lu comme le tempo le plus lent possible).
+- Pratique : sélectionner une seule mesure ou une plage correspondant déjà à un riff existant ne propose plus de créer un riff dans la barre du haut ; ouvrir le formulaire de riff depuis le panneau Annotations pré-remplit la plage sélectionnée.
+- Pratique : ouvrir une autre partition ne conserve plus la sélection de mesures de la précédente.
 
 #### 0.4.0 - 2026-12-04
 

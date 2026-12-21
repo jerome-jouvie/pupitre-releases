@@ -8,7 +8,7 @@
 
 [Support Pupitre on Patreon](https://www.patreon.com/c/jerome_jouvie)
 
-**Version 0.5.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.5.0)
+**Version 0.6.0** — [Download](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.6.0)
 
 ### About
 
@@ -115,9 +115,33 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 ### Changelog
 
+#### 0.6.0 - 2026-12-21
+
+**Features**
+
+- Practice & Composer (Guitar Pro): drum and percussion tracks are now selectable and displayed on a dedicated 5-line percussion staff (neutral clef, oval, cross, circled-cross, and diamond noteheads, stems, beams, rests, ghost parentheses, and hover tooltips with the drum instrument name), including drum-only files, with rhythmic cursor playback and an optional metronome; in Composer, a dedicated drum kit palette, voice-colored cursor/notes, and keyboard editing (`↑`/`↓`, `Enter`) let you compose and export `.gp` drum tracks.
+
+**Improvements**
+
+- Updates: when a new release is available for your installation, Pupitre now downloads it automatically in the background (and applies self-replacing updates such as AppImage, portable binaries, or `.app` bundles right away, offering a one-click "Restart" button), and standalone Linux binaries run from your home folder are now recognized for automatic updates without needing `portable.txt`.
+
+**Fixes**
+
+- Composer: deleting a draft no longer opens an empty tablature when it was the last one.
+- Tablature rendering: a note played by two voices at once (a head shared by an up stem and a down stem) now shows in the active voice's ink, on the tablature and on the staff, instead of looking dimmed.
+- Search: clicking back into the top search field that still holds a search shows its results again instead of an empty list.
+- Tablature rendering: consecutive legato slides (and mixed hammer-on/pull-off + legato slide series) now merge their slur arc from the first note to the last note while keeping each individual slide line.
+- Practice: in two-page mode on the last two pages of a tablature, clicking a bar on the right page no longer collapses the spread to a single page, and clicking empty space past the end of the score no longer changes the bar selection.
+- Tablature rendering: rhythmic beams align flush with outer stems at every zoom, dotted rests place their dot cleanly to the right, standard-notation H/P slurs and bend chevrons follow stem direction, quarter-tone bend accidentals (`1/4`, `3/4`) are rendered and documented in the symbol legend, and Guitar Pro subtitles are imported, rendered in the header, and editable in Composer.
+- Composer (Pupitre Plume): added a `1/4` bend preset, clearer symbols on technique and Notation buttons, and moved Loop and Metronome toggles into the canvas transport bar.
+
 #### 0.5.0 - 2026-12-13
 
 **Features**
+
+- Practice (Guitar Pro): files embedding a backing audio track now play that track in sync with the tablature cursor, repeats, tempo changes, A-B loops, and speed control (25–300%), with a unified mixer showing the score tracks and the backing track's general level, mute, and live level meter (and a source switch when the synthesizer is available).
+- Practice & Composer: a new **Tablature + Notation** display mode (**Notation** button or `N` key in Practice, **♪ Notation** button in Composer) shows a 5-line standard musical staff above the tablature with clef (treble/bass), key signature, accidentals (`#`, `b`, `♮`), dead-note `×` heads, parenthesized tied notes at held bend pitch, bend chevrons and virtual bend notes, ties, H/P slurs, slides, stems, beams, and tuplets; in Composer, clicking on the standard staff selects the matching tablature string and frames the note on both staves.
+- Composer: playback now starts from the selected bar, and `Shift+click` selects a bar range (riff) to play or loop.
 
 - Composer (Pupitre Plume): a new screen lets you create and edit Guitar Pro tablatures (`.gp`) directly inside Pupitre (or from Practice and score details), with a full tool panel (tracks, tuning presets, capo, MIDI instrument, voices, bars, rhythm, techniques, bend curve editor, dynamics, fingerings, metadata, and audio playback), direct keyboard/mouse note entry, automatic local drafts, and explicit saving that never modifies existing files on its own.
 
@@ -136,6 +160,10 @@ The application is not notarised by Apple (that needs a paid developer account),
 #### 0.4.0 - 2026-12-04
 
 **Features**
+
+- Practice (Guitar Pro): files embedding a backing audio track now play that track in sync with the tablature cursor, repeats, tempo changes, A-B loops, and speed control (25–300%), with a unified mixer showing the score tracks and the backing track's general level, mute, and live level meter (and a source switch when the synthesizer is available).
+- Practice & Composer: a new **Tablature + Notation** display mode (**Notation** button or `N` key in Practice, **♪ Notation** button in Composer) shows a 5-line standard musical staff above the tablature with clef (treble/bass), key signature, accidentals (`#`, `b`, `♮`), dead-note `×` heads, parenthesized tied notes at held bend pitch, bend chevrons and virtual bend notes, ties, H/P slurs, slides, stems, beams, and tuplets; in Composer, clicking on the standard staff selects the matching tablature string and frames the note on both staves.
+- Composer: playback now starts from the selected bar, and `Shift+click` selects a bar range (riff) to play or loop.
 
 - Practice: Guitar Pro tablatures can be played in rhythm — a cursor sweeps the bars at the tempi written in the file (inherited when absent) scaled by a speed from 25 % to 300 %, turns pages automatically, and keeps the metronome synced to the active bar's tempo and beat, even while paused.
 - Updates: `pupitre --update` checks for the latest release and installs it without opening a window (`--update --check` only checks for availability; `--version` and `--help` are also supported), using the same security checks as the update dialog.
@@ -168,6 +196,10 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 **Features**
 
+- Practice (Guitar Pro): files embedding a backing audio track now play that track in sync with the tablature cursor, repeats, tempo changes, A-B loops, and speed control (25–300%), with a unified mixer showing the score tracks and the backing track's general level, mute, and live level meter (and a source switch when the synthesizer is available).
+- Practice & Composer: a new **Tablature + Notation** display mode (**Notation** button or `N` key in Practice, **♪ Notation** button in Composer) shows a 5-line standard musical staff above the tablature with clef (treble/bass), key signature, accidentals (`#`, `b`, `♮`), dead-note `×` heads, parenthesized tied notes at held bend pitch, bend chevrons and virtual bend notes, ties, H/P slurs, slides, stems, beams, and tuplets; in Composer, clicking on the standard staff selects the matching tablature string and frames the note on both staves.
+- Composer: playback now starts from the selected bar, and `Shift+click` selects a bar range (riff) to play or loop.
+
 - Guitar Pro tabs (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`): the Scores Library recognises them and Practice renders them as crisp vector tablatures with rhythms, bars, tempi, sections, texts, and playing techniques (palm mute, let ring, ties, hammer-ons/pull-offs, slides, bends, vibratos, harmonics, accents, staccato, ghost/dead notes, strummed chords, grace notes). Pages adapt to one or two columns, one part is shown at a time ("Instrument" list), positions use bar numbers across navigation, songs, riffs, and history, hovering a note shows its details, and a symbol legend is available beside the help button.
 - MusicXML (`.musicxml`, `.mxl`): the Scores Library lists them with a "coming soon" indicator; support in Practice is planned.
 - Notification area: when closing the window leaves Pupitre running in the background, a system notification explains how to reopen or quit it (can be disabled from the notification or in Appearance settings).
@@ -196,6 +228,10 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 **Features**
 
+- Practice (Guitar Pro): files embedding a backing audio track now play that track in sync with the tablature cursor, repeats, tempo changes, A-B loops, and speed control (25–300%), with a unified mixer showing the score tracks and the backing track's general level, mute, and live level meter (and a source switch when the synthesizer is available).
+- Practice & Composer: a new **Tablature + Notation** display mode (**Notation** button or `N` key in Practice, **♪ Notation** button in Composer) shows a 5-line standard musical staff above the tablature with clef (treble/bass), key signature, accidentals (`#`, `b`, `♮`), dead-note `×` heads, parenthesized tied notes at held bend pitch, bend chevrons and virtual bend notes, ties, H/P slurs, slides, stems, beams, and tuplets; in Composer, clicking on the standard staff selects the matching tablature string and frames the note on both staves.
+- Composer: playback now starts from the selected bar, and `Shift+click` selects a bar range (riff) to play or loop.
+
 - Practice: a metronome (`K`) next to the title with tempo from 30 to 300 BPM, tap tempo (`T`), 1 to 12 beats per bar with first-beat accent, volume, and beat lights; it plays along with the audio track and remembers your settings.
 - Music Library: edit a track's metadata (title, artist, album, album artist, genre, number, year, publisher) or shared metadata across multiple tracks at once, and save them to the files once tag writing is enabled in Settings (off by default). Only changed fields are written, audio is never altered, and "Undo" restores original tags.
 - Music Library: look metadata up on MusicBrainz by title or album name with editable search text, pick matching tracks and cover art from an album edition (side-by-side comparison), and write changes only when you click "Save"; "Undo" restores the previous cover.
@@ -222,6 +258,10 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 **Features**
 
+- Practice (Guitar Pro): files embedding a backing audio track now play that track in sync with the tablature cursor, repeats, tempo changes, A-B loops, and speed control (25–300%), with a unified mixer showing the score tracks and the backing track's general level, mute, and live level meter (and a source switch when the synthesizer is available).
+- Practice & Composer: a new **Tablature + Notation** display mode (**Notation** button or `N` key in Practice, **♪ Notation** button in Composer) shows a 5-line standard musical staff above the tablature with clef (treble/bass), key signature, accidentals (`#`, `b`, `♮`), dead-note `×` heads, parenthesized tied notes at held bend pitch, bend chevrons and virtual bend notes, ties, H/P slurs, slides, stems, beams, and tuplets; in Composer, clicking on the standard staff selects the matching tablature string and frames the note on both staves.
+- Composer: playback now starts from the selected bar, and `Shift+click` selects a bar range (riff) to play or loop.
+
 - Launching Pupitre again no longer starts a second copy: the window of the running instance is brought back to the front, even from the notification area.
 
 **Improvements**
@@ -247,6 +287,10 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 **Features**
 
+- Practice (Guitar Pro): files embedding a backing audio track now play that track in sync with the tablature cursor, repeats, tempo changes, A-B loops, and speed control (25–300%), with a unified mixer showing the score tracks and the backing track's general level, mute, and live level meter (and a source switch when the synthesizer is available).
+- Practice & Composer: a new **Tablature + Notation** display mode (**Notation** button or `N` key in Practice, **♪ Notation** button in Composer) shows a 5-line standard musical staff above the tablature with clef (treble/bass), key signature, accidentals (`#`, `b`, `♮`), dead-note `×` heads, parenthesized tied notes at held bend pitch, bend chevrons and virtual bend notes, ties, H/P slurs, slides, stems, beams, and tuplets; in Composer, clicking on the standard staff selects the matching tablature string and frames the note on both staves.
+- Composer: playback now starts from the selected bar, and `Shift+click` selects a bar range (riff) to play or loop.
+
 - **Scores library**: browse your folder of scores and tabs (PDF and images), with a sheet for each score (artist, album, songs, riffs, styles, favourite), and for each song the fret of its capo. The folder is watched: files you add, rename or move outside the application are picked up, and renamed files are recognised.
 - **Instant search** across your scores and songs, with filters (artist, style, favourite…), suggestions as you type, "did you mean" and recent searches. The filter of the scores list and the search also find a score by the title of one of its songs.
 - **Practice viewer**: full-screen reading with page turning by keyboard, pedal or click, zoom and fit, collapsible panels, light-on-dark inversion, your position remembered for each score and your choice between fitting the width or the whole page remembered for all of them. A badge tells you when a capo is needed on the page you are reading, and on which fret.
@@ -271,7 +315,7 @@ The application is not notarised by Apple (that needs a paid developer account),
 
 [Soutenir Pupitre sur Patreon](https://www.patreon.com/c/jerome_jouvie)
 
-**Version 0.5.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.5.0)
+**Version 0.6.0** — [Télécharger](https://github.com/jerome-jouvie/pupitre-releases/releases/tag/v0.6.0)
 
 ### Présentation
 
@@ -378,9 +422,33 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 
 ### Journal des changements
 
+#### 0.6.0 - 2026-12-21
+
+**Fonctionnalités**
+
+- Pratique & Composer (Guitar Pro) : les pistes de batterie et de percussion peuvent désormais être sélectionnées et affichées sur une portée de percussion à 5 lignes dédiée (clé neutre, têtes de notes ovales, croix, croix cerclées et losanges, hampes, ligatures, silences, notes fantômes et infobulle au survol indiquant l'instrument), y compris pour les partitions ne contenant que de la batterie, avec lecture rythmée par le curseur et métronome en option ; dans Composer, une palette batterie dédiée, les couleurs par voix et la saisie clavier (`↑`/`↓`, `Entrée`) permettent d'éditer et d'exporter les pistes de batterie en `.gp`.
+
+**Améliorations**
+
+- Mises à jour : lorsqu'une nouvelle version est disponible pour votre installation, Pupitre la télécharge désormais automatiquement en arrière-plan (et applique directement les mises à jour pour les binaires portables, AppImage ou `.app` en proposant un bouton « Redémarrer » en un clic), et les binaires Linux autonomes lancés depuis votre dossier personnel sont reconnus pour la mise à jour automatique sans nécessiter `portable.txt`.
+
+**Correctifs**
+
+- Composer : supprimer un brouillon n'ouvre plus une tablature vide quand c'était le dernier.
+- Rendu des tablatures : une note jouée par deux voix à la fois (une tête partagée par une hampe montante et une hampe descendante) s'affiche désormais avec l'encre de la voix active, sur la tablature comme sur la portée, au lieu de paraître grisée.
+- Recherche : revenir dans le champ de recherche du haut qui contient encore une saisie réaffiche ses résultats au lieu d'une liste vide.
+- Rendu des tablatures : les glissés legato successifs (ainsi que les séries mêlant hammer-on/pull-off et glissés legato) fusionnent désormais leur arc de liaison de la première à la dernière note tout en conservant chaque trait de glissé.
+- Pratique : en mode double page sur les deux dernières pages d'une tablature, cliquer sur une mesure de la page de droite ne réduit plus l'affichage à une seule page, et cliquer dans le vide en fin de partition ne modifie plus la sélection.
+- Rendu des tablatures : les ligatures s'alignent au pixel sur les hampes à tout zoom, le point des silences pointés est placé à droite sans chevauchement, les liaisons H/P et chevrons de bend sur la portée standard suivent le sens des hampes, les altérations microtonales de bend (`1/4`, `3/4`) sont affichées et documentées dans la légende des symboles, et le sous-titre Guitar Pro est importé, affiché dans l'en-tête et éditable dans Composer.
+- Composer (Pupitre Plume) : ajout du préréglage de bend `1/4`, symboles sur les boutons de techniques et le bouton Partition, et déplacement de la boucle et du métronome dans la barre de transport du canvas.
+
 #### 0.5.0 - 2026-12-13
 
 **Fonctionnalités**
+
+- Pratique (Guitar Pro) : les partitions embarquant une piste audio intégrée la lisent désormais en synchronisation avec le curseur, les reprises, les changements de tempo, la boucle A-B et le réglage de vitesse (25–300 %), avec un mixeur unifié affichant les pistes de la partition et le volume général, la sourdine et le vumètre en direct de la piste audio (ainsi qu'une bascule de source lorsque le synthétiseur est disponible).
+- Pratique & Composer : un nouveau mode d'affichage **Tablature + Partition** (bouton **Partition** ou touche `N` en Pratique, bouton **♪ Partition** dans Composer) affiche la portée musicale standard à 5 lignes au-dessus de la tablature avec clé (Sol/Fa), armure, altérations (`#`, `b`, `♮`), notes mortes (`×`), notes liées entre parenthèses à hauteur bendée, chevrons et notes virtuelles de bend, liaisons, H/P, slides, hampes, ligatures et triolets ; dans Composer, un clic sur la portée standard sélectionne la corde associée dans la tablature et encadre la note sur les deux portées.
+- Composer : la lecture démarre désormais depuis la mesure sélectionnée, et `Maj+clic` permet de sélectionner un intervalle de mesures (riff) pour le lire ou le boucler.
 
 - Composer (Pupitre Plume) : un nouvel écran permet de créer et d'éditer des tablatures Guitar Pro (`.gp`) directement dans Pupitre (ou depuis Pratique et le détail d'une partition), avec un panneau d'outils complet (pistes, accordages prédéfinis, capodastre, instrument MIDI, voix, mesures, rythme, techniques, courbe de bend, nuances, doigtés, métadonnées et lecture audio), saisie directe au clavier ou à la souris, brouillons locaux automatiques et enregistrement explicite qui ne modifie jamais les fichiers existants de sa propre initiative.
 
@@ -399,6 +467,10 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 #### 0.4.0 - 2026-12-04
 
 **Fonctionnalités**
+
+- Pratique (Guitar Pro) : les partitions embarquant une piste audio intégrée la lisent désormais en synchronisation avec le curseur, les reprises, les changements de tempo, la boucle A-B et le réglage de vitesse (25–300 %), avec un mixeur unifié affichant les pistes de la partition et le volume général, la sourdine et le vumètre en direct de la piste audio (ainsi qu'une bascule de source lorsque le synthétiseur est disponible).
+- Pratique & Composer : un nouveau mode d'affichage **Tablature + Partition** (bouton **Partition** ou touche `N` en Pratique, bouton **♪ Partition** dans Composer) affiche la portée musicale standard à 5 lignes au-dessus de la tablature avec clé (Sol/Fa), armure, altérations (`#`, `b`, `♮`), notes mortes (`×`), notes liées entre parenthèses à hauteur bendée, chevrons et notes virtuelles de bend, liaisons, H/P, slides, hampes, ligatures et triolets ; dans Composer, un clic sur la portée standard sélectionne la corde associée dans la tablature et encadre la note sur les deux portées.
+- Composer : la lecture démarre désormais depuis la mesure sélectionnée, et `Maj+clic` permet de sélectionner un intervalle de mesures (riff) pour le lire ou le boucler.
 
 - Pratique : les tablatures Guitar Pro peuvent être lues en rythme — un curseur balaye les mesures aux tempos écrits dans le fichier (hérités quand ils manquent) multipliés par une vitesse de 25 % à 300 %, tourne les pages automatiquement et maintient le métronome synchronisé sur le tempo et la mesure en cours, même en pause.
 - Mises à jour : `pupitre --update` cherche la dernière version et l'installe sans ouvrir de fenêtre (`--update --check` vérifie seulement sa disponibilité ; `--version` et `--help` sont aussi pris en charge), avec les mêmes vérifications de sécurité que le dialogue de mise à jour.
@@ -431,6 +503,10 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 
 **Fonctionnalités**
 
+- Pratique (Guitar Pro) : les partitions embarquant une piste audio intégrée la lisent désormais en synchronisation avec le curseur, les reprises, les changements de tempo, la boucle A-B et le réglage de vitesse (25–300 %), avec un mixeur unifié affichant les pistes de la partition et le volume général, la sourdine et le vumètre en direct de la piste audio (ainsi qu'une bascule de source lorsque le synthétiseur est disponible).
+- Pratique & Composer : un nouveau mode d'affichage **Tablature + Partition** (bouton **Partition** ou touche `N` en Pratique, bouton **♪ Partition** dans Composer) affiche la portée musicale standard à 5 lignes au-dessus de la tablature avec clé (Sol/Fa), armure, altérations (`#`, `b`, `♮`), notes mortes (`×`), notes liées entre parenthèses à hauteur bendée, chevrons et notes virtuelles de bend, liaisons, H/P, slides, hampes, ligatures et triolets ; dans Composer, un clic sur la portée standard sélectionne la corde associée dans la tablature et encadre la note sur les deux portées.
+- Composer : la lecture démarre désormais depuis la mesure sélectionnée, et `Maj+clic` permet de sélectionner un intervalle de mesures (riff) pour le lire ou le boucler.
+
 - Tablatures Guitar Pro (`.gp`, `.gpx`, `.gp5`, `.gp4`, `.gp3`) : la Partothèque les reconnaît et la Pratique les affiche en rendu vectoriel net avec rythmes, mesures, tempos, sections, textes et techniques de jeu (palm mute, laisser sonner, liaisons, hammer-on/pull-off, glissés, tirés, vibratos, harmoniques, accents, staccato, notes fantômes et étouffées, accords grattés, appoggiatures). L'affichage s'adapte sur une ou deux pages, une partie est lue à la fois (liste « Instrument »), les positions sont exprimées en mesures (navigation, morceaux, riffs, historique), le survol d'une note affiche ses détails et une légende des symboles est accessible à côté de l'aide.
 - MusicXML (`.musicxml`, `.mxl`) : la Partothèque les liste avec un indicateur « à venir » ; leur prise en charge dans la Pratique est prévue.
 - Zone de notification : lorsque la fermeture de la fenêtre laisse Pupitre actif en arrière-plan, une notification système explique comment rouvrir ou quitter l'application (désactivable depuis la notification ou les réglages d'Apparence).
@@ -459,6 +535,10 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 
 **Fonctionnalités**
 
+- Pratique (Guitar Pro) : les partitions embarquant une piste audio intégrée la lisent désormais en synchronisation avec le curseur, les reprises, les changements de tempo, la boucle A-B et le réglage de vitesse (25–300 %), avec un mixeur unifié affichant les pistes de la partition et le volume général, la sourdine et le vumètre en direct de la piste audio (ainsi qu'une bascule de source lorsque le synthétiseur est disponible).
+- Pratique & Composer : un nouveau mode d'affichage **Tablature + Partition** (bouton **Partition** ou touche `N` en Pratique, bouton **♪ Partition** dans Composer) affiche la portée musicale standard à 5 lignes au-dessus de la tablature avec clé (Sol/Fa), armure, altérations (`#`, `b`, `♮`), notes mortes (`×`), notes liées entre parenthèses à hauteur bendée, chevrons et notes virtuelles de bend, liaisons, H/P, slides, hampes, ligatures et triolets ; dans Composer, un clic sur la portée standard sélectionne la corde associée dans la tablature et encadre la note sur les deux portées.
+- Composer : la lecture démarre désormais depuis la mesure sélectionnée, et `Maj+clic` permet de sélectionner un intervalle de mesures (riff) pour le lire ou le boucler.
+
 - Pratique : un métronome (`K`) à côté du titre avec tempo de 30 à 300 BPM, tempo tapé (`T`), 1 à 12 temps par mesure avec le premier accentué, volume et voyants de temps ; il joue en même temps que la piste audio et retient vos réglages.
 - Audiothèque : modifier les métadonnées d'un morceau (titre, artiste, album, artiste de l'album, genre, numéro, année, éditeur) ou les métadonnées communes de plusieurs morceaux à la fois, et les enregistrer dans les fichiers une fois l'écriture des étiquettes autorisée dans les Réglages (désactivée par défaut). Seuls les champs modifiés sont écrits, le son n'est jamais altéré et « Annuler » rétablit les étiquettes d'origine.
 - Audiothèque : rechercher les métadonnées sur MusicBrainz par titre ou par nom d'album avec un texte de recherche modifiable, choisir les pistes et la pochette d'une édition d'album (comparaison côte à côte) et n'écrire qu'au clic sur « Enregistrer » ; « Annuler » remet l'ancienne pochette.
@@ -485,6 +565,10 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 
 **Fonctionnalités**
 
+- Pratique (Guitar Pro) : les partitions embarquant une piste audio intégrée la lisent désormais en synchronisation avec le curseur, les reprises, les changements de tempo, la boucle A-B et le réglage de vitesse (25–300 %), avec un mixeur unifié affichant les pistes de la partition et le volume général, la sourdine et le vumètre en direct de la piste audio (ainsi qu'une bascule de source lorsque le synthétiseur est disponible).
+- Pratique & Composer : un nouveau mode d'affichage **Tablature + Partition** (bouton **Partition** ou touche `N` en Pratique, bouton **♪ Partition** dans Composer) affiche la portée musicale standard à 5 lignes au-dessus de la tablature avec clé (Sol/Fa), armure, altérations (`#`, `b`, `♮`), notes mortes (`×`), notes liées entre parenthèses à hauteur bendée, chevrons et notes virtuelles de bend, liaisons, H/P, slides, hampes, ligatures et triolets ; dans Composer, un clic sur la portée standard sélectionne la corde associée dans la tablature et encadre la note sur les deux portées.
+- Composer : la lecture démarre désormais depuis la mesure sélectionnée, et `Maj+clic` permet de sélectionner un intervalle de mesures (riff) pour le lire ou le boucler.
+
 - Relancer Pupitre ne démarre plus une deuxième copie : la fenêtre de l'instance en cours revient au premier plan, même depuis la zone de notification.
 
 **Améliorations**
@@ -509,6 +593,10 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
 #### 0.1.0 - 2026-11-15
 
 **Fonctionnalités**
+
+- Pratique (Guitar Pro) : les partitions embarquant une piste audio intégrée la lisent désormais en synchronisation avec le curseur, les reprises, les changements de tempo, la boucle A-B et le réglage de vitesse (25–300 %), avec un mixeur unifié affichant les pistes de la partition et le volume général, la sourdine et le vumètre en direct de la piste audio (ainsi qu'une bascule de source lorsque le synthétiseur est disponible).
+- Pratique & Composer : un nouveau mode d'affichage **Tablature + Partition** (bouton **Partition** ou touche `N` en Pratique, bouton **♪ Partition** dans Composer) affiche la portée musicale standard à 5 lignes au-dessus de la tablature avec clé (Sol/Fa), armure, altérations (`#`, `b`, `♮`), notes mortes (`×`), notes liées entre parenthèses à hauteur bendée, chevrons et notes virtuelles de bend, liaisons, H/P, slides, hampes, ligatures et triolets ; dans Composer, un clic sur la portée standard sélectionne la corde associée dans la tablature et encadre la note sur les deux portées.
+- Composer : la lecture démarre désormais depuis la mesure sélectionnée, et `Maj+clic` permet de sélectionner un intervalle de mesures (riff) pour le lire ou le boucler.
 
 - **Partothèque** : parcourez votre dossier de partitions et de tablatures (PDF et images), avec une fiche par partition (artiste, album, morceaux, riffs, styles, favori), et pour chaque morceau la case de son capodastre. Le dossier est surveillé : les fichiers ajoutés, renommés ou déplacés hors de l'application sont pris en compte, et les fichiers renommés sont retrouvés.
 - **Recherche instantanée** dans vos partitions et morceaux, avec des filtres (artiste, style, favori…), des suggestions à la frappe, « vouliez-vous dire » et les recherches récentes. Le filtre de la liste des partitions et la recherche trouvent aussi une partition par le titre d'un de ses morceaux.

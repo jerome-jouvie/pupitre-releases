@@ -71,41 +71,55 @@ The application is not notarised by Apple (that needs a paid developer account),
       <sub>Guitar Pro tab: full-page vector rendering</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="screenshots/en-dark/23-pratique-tablature-deux-pages.webp"><img alt="Guitar Pro tab: two pages side by side" src="screenshots/en-dark/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
-      <sub>Guitar Pro tab: two pages side by side</sub>
+      <a href="screenshots/en-dark/24-pratique-tablature-partition.webp"><img alt="Guitar Pro tab with standard notation staff" src="screenshots/en-dark/24-pratique-tablature-partition.webp" width="400"></a><br>
+      <sub>Guitar Pro tab with standard notation staff</sub>
     </td>
   </tr>
   <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/en-dark/23-pratique-tablature-deux-pages.webp"><img alt="Guitar Pro tab: two pages side by side" src="screenshots/en-dark/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
+      <sub>Guitar Pro tab: two pages side by side</sub>
+    </td>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/25-pratique-tablature-lecture-intervalle.webp"><img alt="Tab: the rhythm playback stays within the selected range of bars" src="screenshots/en-dark/25-pratique-tablature-lecture-intervalle.webp" width="400"></a><br>
       <sub>Tab: the rhythm playback stays within the selected range of bars</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/26-pratique-riff-creation.webp"><img alt="Creating a riff on the selected range of bars: the form is already filled in" src="screenshots/en-dark/26-pratique-riff-creation.webp" width="400"></a><br>
       <sub>Creating a riff on the selected range of bars: the form is already filled in</sub>
     </td>
+    <td width="50%" valign="top">
+      <a href="screenshots/en-dark/34-pratique-basse.webp"><img alt="Guitar Pro bass tablature" src="screenshots/en-dark/34-pratique-basse.webp" width="400"></a><br>
+      <sub>Guitar Pro bass tablature</sub>
+    </td>
   </tr>
   <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/en-dark/32-pratique-batterie.webp"><img alt="Guitar Pro drum score on a 5-line percussion staff" src="screenshots/en-dark/32-pratique-batterie.webp" width="400"></a><br>
+      <sub>Guitar Pro drum score on a 5-line percussion staff</sub>
+    </td>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/31-composer-swing-blues.webp"><img alt="Composing and editing Guitar Pro tablatures" src="screenshots/en-dark/31-composer-swing-blues.webp" width="400"></a><br>
       <sub>Composing and editing Guitar Pro tablatures</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/12-audiotheque.webp"><img alt="The music library: your music, tags read from the files" src="screenshots/en-dark/12-audiotheque.webp" width="400"></a><br>
       <sub>The music library: your music, tags read from the files</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/20-audiotheque-metadonnees-lot.webp"><img alt="Music library: edit the metadata of several tracks at once" src="screenshots/en-dark/20-audiotheque-metadonnees-lot.webp" width="400"></a><br>
       <sub>Music library: edit the metadata of several tracks at once</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/21-audiotheque-album-edition.webp"><img alt="Music library: an album edition chosen online, each file&#x27;s track and the fields taken, before saving" src="screenshots/en-dark/21-audiotheque-album-edition.webp" width="400"></a><br>
       <sub>Music library: an album edition chosen online, each file's track and the fields taken, before saving</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/en-dark/15-audiotheque-lecture.webp"><img alt="The play queue and the player, with the listening indicator in the menu" src="screenshots/en-dark/15-audiotheque-lecture.webp" width="400"></a><br>
       <sub>The play queue and the player, with the listening indicator in the menu</sub>
@@ -378,41 +392,55 @@ L’application n’est pas notarisée par Apple (cela demande un compte dévelo
       <sub>Tablature Guitar Pro : rendu vectoriel pleine page</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp"><img alt="Tablature Guitar Pro : affichage sur deux pages côte à côte" src="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
-      <sub>Tablature Guitar Pro : affichage sur deux pages côte à côte</sub>
+      <a href="screenshots/fr-clair/24-pratique-tablature-partition.webp"><img alt="Tablature Guitar Pro avec portée standard (partition)" src="screenshots/fr-clair/24-pratique-tablature-partition.webp" width="400"></a><br>
+      <sub>Tablature Guitar Pro avec portée standard (partition)</sub>
     </td>
   </tr>
   <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp"><img alt="Tablature Guitar Pro : affichage sur deux pages côte à côte" src="screenshots/fr-clair/23-pratique-tablature-deux-pages.webp" width="400"></a><br>
+      <sub>Tablature Guitar Pro : affichage sur deux pages côte à côte</sub>
+    </td>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/25-pratique-tablature-lecture-intervalle.webp"><img alt="Tablature : la lecture en rythme se limite à la plage de mesures sélectionnée" src="screenshots/fr-clair/25-pratique-tablature-lecture-intervalle.webp" width="400"></a><br>
       <sub>Tablature : la lecture en rythme se limite à la plage de mesures sélectionnée</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/26-pratique-riff-creation.webp"><img alt="Créer un riff sur la plage de mesures sélectionnée : le formulaire est déjà rempli" src="screenshots/fr-clair/26-pratique-riff-creation.webp" width="400"></a><br>
       <sub>Créer un riff sur la plage de mesures sélectionnée : le formulaire est déjà rempli</sub>
     </td>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/34-pratique-basse.webp"><img alt="Tablature basse Guitar Pro" src="screenshots/fr-clair/34-pratique-basse.webp" width="400"></a><br>
+      <sub>Tablature basse Guitar Pro</sub>
+    </td>
   </tr>
   <tr>
+    <td width="50%" valign="top">
+      <a href="screenshots/fr-clair/32-pratique-batterie.webp"><img alt="Tablature percussion / batterie Guitar Pro" src="screenshots/fr-clair/32-pratique-batterie.webp" width="400"></a><br>
+      <sub>Tablature percussion / batterie Guitar Pro</sub>
+    </td>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/31-composer-swing-blues.webp"><img alt="Composition et édition de tablatures Guitar Pro" src="screenshots/fr-clair/31-composer-swing-blues.webp" width="400"></a><br>
       <sub>Composition et édition de tablatures Guitar Pro</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/12-audiotheque.webp"><img alt="L&#x27;Audiothèque : votre musique, étiquettes lues dans les fichiers" src="screenshots/fr-clair/12-audiotheque.webp" width="400"></a><br>
       <sub>L'Audiothèque : votre musique, étiquettes lues dans les fichiers</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/20-audiotheque-metadonnees-lot.webp"><img alt="Audiothèque : modifier en une fois les métadonnées de plusieurs morceaux" src="screenshots/fr-clair/20-audiotheque-metadonnees-lot.webp" width="400"></a><br>
       <sub>Audiothèque : modifier en une fois les métadonnées de plusieurs morceaux</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/21-audiotheque-album-edition.webp"><img alt="Audiothèque : une édition d&#x27;album choisie en ligne, la piste de chaque fichier et les champs repris, avant d&#x27;enregistrer" src="screenshots/fr-clair/21-audiotheque-album-edition.webp" width="400"></a><br>
       <sub>Audiothèque : une édition d'album choisie en ligne, la piste de chaque fichier et les champs repris, avant d'enregistrer</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="screenshots/fr-clair/15-audiotheque-lecture.webp"><img alt="La liste de lecture et le lecteur, avec l&#x27;indicateur d&#x27;écoute dans le menu" src="screenshots/fr-clair/15-audiotheque-lecture.webp" width="400"></a><br>
       <sub>La liste de lecture et le lecteur, avec l'indicateur d'écoute dans le menu</sub>
